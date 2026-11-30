@@ -4,6 +4,8 @@
 
 Live demo: https://rishinavroop22.github.io/sealed/
 
+Demo video (under 3 minutes): https://youtu.be/evqPtoU02qM
+
 Sealed is a web app, an Android app and a Chrome extension for patients and families. It reads a lab report or prescription with an AI model that runs on the device, removes everything that identifies the person, shows exactly what is left, and only then sends that sealed version to a cloud model for a full plain-language explanation. In device-only mode, or with no network, nothing is sent at all.
 
 Built for [#BuildHybridAI 2026](https://firebasehybridaihackathon.devpost.com/) with **Firebase AI Logic hybrid inference**.

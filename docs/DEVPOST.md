@@ -59,7 +59,7 @@ firebase-ai-logic, gemini-nano, gemini, chrome-prompt-api, firebase-app-check, f
 - Live demo: https://rishinavroop22.github.io/sealed/
 - Sealing test: https://rishinavroop22.github.io/sealed/sealing-test.html
 - Code: https://github.com/rishinavroop22/sealed
-- Video: (add YouTube link)
+- Video: https://youtu.be/evqPtoU02qM
 
 ## Testing instructions for judges
 Open the live demo in desktop Chrome 139 or later and click "Try with a sample report" on the welcome card: it runs the whole flow on a sample family member with two earlier reports, so the health timeline is filled at once. The card also checks whether your Chrome has on-device AI and shows how to turn it on. For on-device AI, enable chrome://flags/#prompt-api-for-gemini-nano-multimodal-input and relaunch Chrome; the first run downloads Gemini Nano. Click "Use a sample report", then "Seal it on this device", review, then "Send sealed version for explanation". Try device-only mode, a quick question, or turning off Wi-Fi after the page has loaded once. Open the sealing test page to score the sealing code yourself. Android: install the test build from https://github.com/rishinavroop22/sealed/releases/latest/download/Sealed.apk (Android 9 or later; allow "Install unknown apps"), then tap "Use a sample", "Seal it on this phone" and "Send sealed version for explanation". It was tested on a Galaxy S25 with Gemini Nano v4 (nano-v4-fast); on phones without Gemini Nano, sealing uses pattern rules only and says so. Source and build steps are in the `android` folder. In browsers without Gemini Nano the app still works, sealing with pattern matching only and saying so.
