@@ -59,14 +59,27 @@ class Ai {
         )
 
     // ---------- on-device model ----------
-    suspend fun deviceStatus(): String = runCatching {
-        when (sealer.onDeviceExtension?.checkStatus()) {
+    // Why the phone has no on-device model, shown so testers can report it.
+    var deviceReason: String? = null
+        private set
+
+    suspend fun deviceStatus(): String = try {
+        val ext = sealer.onDeviceExtension
+        val s = ext?.checkStatus()
+        deviceReason = if (ext == null) "The on-device part of Firebase AI Logic did not load." else "The phone reported: $s."
+        when (s) {
             OnDeviceModelStatus.AVAILABLE -> "available"
             OnDeviceModelStatus.DOWNLOADABLE -> "downloadable"
             OnDeviceModelStatus.DOWNLOADING -> "downloading"
             else -> "unavailable"
         }
-    }.getOrDefault("unavailable")
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
+    } catch (e: Throwable) {
+        android.util.Log.w("Sealed", "On-device check failed", e)
+        deviceReason = "${e.javaClass.simpleName}: ${e.message.orEmpty().take(200)}"
+        "unavailable"
+    }
 
     suspend fun download(onProgress: (String) -> Unit) {
         var total = 0L

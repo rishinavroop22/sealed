@@ -42,7 +42,9 @@ If the project is in a folder with non-English letters on Windows, `gradlew` can
 sealed.buildDir=C:/some/folder
 ```
 
-Minimum Android version: 9 (API 28). Gemini Nano needs a supported phone, for example a Galaxy S25 or Pixel 9, with a locked bootloader.
+A ready-to-install test build is attached to the latest GitHub release: [Sealed.apk](https://github.com/rishinavroop22/sealed/releases/latest/download/Sealed.apk). It uses Play Integrity for App Check, so cloud explanations work on a normal phone without a debug token.
+
+Minimum Android version: 9 (API 28). Tested on a Galaxy S25 with Gemini Nano v4 (`nano-v4-fast`). Gemini Nano needs a supported phone, for example a Galaxy S25 or Pixel 9, with a locked bootloader.
 
 ## Tests
 

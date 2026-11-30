@@ -19,6 +19,8 @@ Built for [#BuildHybridAI 2026](https://firebasehybridaihackathon.devpost.com/) 
 7. Click **Link a phone** and scan the code with the Android app or any phone's camera: the same sealed timeline appears there.
 8. Turn on **Device-only mode**, or switch Wi-Fi off after the first load: sealing, explanation and questions still work on Gemini Nano.
 
+**Android:** install [Sealed.apk](https://github.com/rishinavroop22/sealed/releases/latest/download/Sealed.apk) on Android 9 or later (allow "Install unknown apps"). Tap **Use a sample**, then **Seal it on this phone**, then **Send sealed version for explanation**. On a phone with Gemini Nano, such as a Galaxy S25 or Pixel 9 or later, the chip at the top says "On-device AI ready"; tested on a Galaxy S25 with Gemini Nano v4 (`nano-v4-fast`). On other phones, sealing uses pattern rules only and the app says so.
+
 ## The problem
 
 People increasingly paste lab reports into AI chatbots to understand them. Those reports carry a full name, date of birth, phone number, address, hospital ID and doctor's name, all sent to a server along with the person's health data. Most people either accept that or go without an explanation.
@@ -87,7 +89,7 @@ Result on the 20 unseen reports:
 | Results and medicines left readable | 52 of 53 (98%) | 51 of 53 (96%) |
 | Other text hidden by mistake | 2 items | 5 items |
 
-The right-hand column is one recorded run (Gemini Nano in Chrome 158, 24 November 2026), with 0 cloud requests by design. Anyone with Gemini Nano can run it again on the page. Our first rules hid 58% of these identifiers; we improved them on the practice reports only.
+The right-hand column is one recorded run (Gemini Nano v3 (2025.8.8.1141) on the GPU, Chrome 158, 24 November 2026), with 0 cloud requests by design. Anyone with Gemini Nano can run it again on the page. Our first rules hid 58% of these identifiers; we improved them on the practice reports only.
 
 What this shows: rules handle numbers and labels, the on-device model handles names in free text, and neither is enough alone. The 6 misses are a doctor's or lab's name or part of an address, which is why nothing is sent before you have seen the sealed text. The limits: 20 reports is a small set, and they were written by a Gemini model, so real reports will differ.
 

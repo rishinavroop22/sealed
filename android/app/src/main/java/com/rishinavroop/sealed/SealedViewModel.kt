@@ -230,6 +230,8 @@ class SealedViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { reload() }
     }
 
+    val deviceReason get() = ai.deviceReason
+
     private suspend fun refreshDevice() {
         device = ai.deviceStatus()
         if (device == "available") {

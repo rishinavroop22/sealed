@@ -144,7 +144,11 @@ private fun Header(vm: SealedViewModel) {
     Text("A private health record for your family's lab reports.", fontSize = 26.sp, fontFamily = FontFamily.Serif, lineHeight = 32.sp, modifier = Modifier.semantics { heading() })
     Text("Names, numbers and addresses are hidden on this phone before anything is explained.", color = Muted)
     if (vm.device == "downloadable") OutlinedButton(onClick = { vm.downloadModel() }, enabled = vm.busy == null) { Text("Download the on-device AI model") }
-    if (vm.device == "unavailable") Text("This phone has no Gemini Nano model. Sealed still hides identifiers with pattern rules, and never sends the original.", fontSize = 13.sp, color = Muted)
+    if (vm.device == "unavailable") {
+        Text("This phone has no Gemini Nano model. Sealed still hides identifiers with pattern rules, and never sends the original.", fontSize = 13.sp, color = Muted)
+        vm.deviceReason?.let { Text("Details: $it", fontSize = 12.sp, color = Muted) }
+        OutlinedButton(onClick = { vm.recheckDevice() }, enabled = vm.busy == null) { Text("Check again") }
+    }
     vm.deviceModel?.let { Text("On-device model: $it", fontSize = 13.sp, color = Muted) }
 
     Panel {

@@ -22,3 +22,6 @@ android/.idea/
 /web/private-test/
 extension/node_modules/
 extension/shared/
+
+# Local cache from the Impeccable design hook
+.impeccable/
